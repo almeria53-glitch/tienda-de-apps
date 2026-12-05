@@ -17,7 +17,6 @@ class MainActivity : ComponentActivity() {
         }
         pedirNotificaciones()
         Vigilante.programar(this)
-        com.google.firebase.messaging.FirebaseMessaging.getInstance().subscribeToTopic("actualizaciones")
         setContent { TiendaApp() }
     }
 
