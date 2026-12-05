@@ -49,6 +49,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontFamily
 import com.tiendadeapps.store.data.AppEntry
 import com.tiendadeapps.store.data.Catalogo
 import com.tiendadeapps.store.data.Instalador
@@ -187,27 +190,26 @@ fun ListaScreen(
                                 .fillMaxWidth()
                                 .padding(horizontal = 16.dp, vertical = 8.dp)
                                 .clip(RoundedCornerShape(20.dp))
-                                .background(Color(0xFFFF1A1A))
+                                .background(Color(0xFF1B3A8C))
                                 .padding(20.dp)
                         ) {
                             Column {
                                 Text(
-                                    text = Catalogo.AVISO,
-                                    color = Color.White,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Spacer(modifier = Modifier.padding(top = 6.dp))
-                                Text(
                                     text = estado.frase,
                                     color = Color.White,
-                                    style = MaterialTheme.typography.bodyMedium
+                                    fontFamily = FontFamily.Serif,
+                                    fontStyle = FontStyle.Italic,
+                                    fontSize = 19.sp,
+                                    lineHeight = 28.sp
                                 )
                                 Spacer(modifier = Modifier.padding(top = 6.dp))
                                 Text(
                                     text = estado.apps.size.toString() +
                                         (if (estado.apps.size == 1) " app disponible" else " apps disponibles"),
-                                    color = Color.White.copy(alpha = 0.9f)
+                                    color = Color.White.copy(alpha = 0.85f),
+                                    fontFamily = FontFamily.Serif,
+                                    letterSpacing = 1.sp,
+                                    fontSize = 14.sp
                                 )
                             }
                         }
